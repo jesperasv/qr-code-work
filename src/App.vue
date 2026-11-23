@@ -92,15 +92,15 @@
             :fill="logoBackgroundColor"
             :cx="size / 2"
             :cy="size / 2"
-            :r="(size * logoScale) / 2 + 14"
+            :r="(size * logoScale) / 2 + 8.4"
           />
           <circle
             :fill="logoBackgroundColor"
-            stroke-width="6px"
+            stroke-width="3.6px"
             :stroke="logoColor"
             :cx="size / 2"
             :cy="size / 2"
-            :r="(size * logoScale) / 2 + 8"
+            :r="(size * logoScale) / 2 + 4.8"
           />
           <image
             v-if="isRasterLogo"
@@ -166,7 +166,7 @@ const presets = [
     padding: false,
     paddingModules: 0,
     inverseLogoColor: false,
-    logoScale: 0.33,
+    logoScale: 0.198,
     ecl: "Q",
     logoSource: null,
   },
@@ -178,7 +178,7 @@ const presets = [
     padding: true,
     paddingModules: 4,
     inverseLogoColor: true,
-    logoScale: 0.33,
+    logoScale: 0.198,
     ecl: "H",
     logoSource: edropLogo,
   },
@@ -190,7 +190,7 @@ const presets = [
     padding: true,
     paddingModules: 4,
     inverseLogoColor: true,
-    logoScale: 0.33,
+    logoScale: 0.198,
     ecl: "H",
     logoSource: nowasteLogo,
   },
