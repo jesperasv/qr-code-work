@@ -60,6 +60,7 @@
             type="primary"
             size="large"
             :loading="loading"
+            :disabled="!message"
             @click="saveToFile"
           >
             Save
@@ -77,6 +78,7 @@
       </template>
       <div v-loading="loading">
         <svg
+          v-if="message"
           ref="svgcontainer"
           :width="size"
           :height="size"
@@ -343,26 +345,20 @@ export default {
       return this.inverseLogoColor ? this.color : this.backgroundColor;
     },
     fileName() {
-      if (this.content.startsWith(this.githubURL)) {
+      if (this.message.startsWith(this.githubURL)) {
         const startSubstring = this.githubURL.length + 1;
-        const endSubstring = this.content.indexOf("/", startSubstring);
-        const name = this.content.substring(
+        const endSubstring = this.message.indexOf("/", startSubstring);
+        const name = this.message.substring(
           startSubstring,
-          endSubstring > 0 ? endSubstring : this.content.length,
+          endSubstring > 0 ? endSubstring : this.message.length,
         );
         return `QR-for-${name}`;
       }
-      return "OR-code";
-    },
-    content() {
-      if (this.message.startsWith("http")) return this.message;
-      if (this.message.startsWith("/"))
-        return `${this.githubURL}${this.message}`;
-      return `${this.githubURL}/${this.message}`;
+      return "QR-code";
     },
     preview() {
       return new QRCode({
-        content: this.content,
+        content: this.message,
         padding: this.padding ? this.paddingModules : 0,
         width: this.size,
         height: this.size,
