@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e6372" />
+    <link rel="icon" href="/favicon.png" />
+    <title>QR code generator</title>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <h1>QR code generator</h1>
+      </header>
+      <div class="workspace">
+        <section class="card" aria-labelledby="settings-heading">
+          <h2 id="settings-heading">Settings</h2>
+          <form id="settings-form">
+            <label for="preset">Preset</label>
+            <select id="preset" name="preset"></select>
+
+            <label for="message">Data for QR</label>
+            <input
+              id="message"
+              name="message"
+              type="search"
+              value="luridev"
+              autocomplete="off"
+            />
+
+            <fieldset class="color-fields">
+              <legend>Colors</legend>
+              <label for="foreground-color">
+                Foreground
+                <input id="foreground-color" name="foreground-color" type="color" value="#000000" />
+              </label>
+              <label for="background-color">
+                Background
+                <input id="background-color" name="background-color" type="color" value="#ffffff" />
+              </label>
+            </fieldset>
+
+            <label class="check-field" for="inverse-logo-color">
+              <input id="inverse-logo-color" name="inverse-logo-color" type="checkbox" />
+              <span id="inverse-logo-label">Inverse logo colors</span>
+            </label>
+            <label class="check-field" for="padding">
+              <input id="padding" name="padding" type="checkbox" />
+              Add padding
+            </label>
+
+            <label for="export-size">Export size in pixels</label>
+            <input
+              id="export-size"
+              name="export-size"
+              type="number"
+              value="1200"
+              min="100"
+              max="10000"
+              step="1"
+              required
+              inputmode="numeric"
+            />
+
+            <fieldset class="format-fields">
+              <legend>Save as</legend>
+              <label><input type="radio" name="export-type" value="SVG" /> SVG</label>
+              <label><input type="radio" name="export-type" value="PNG" checked /> PNG</label>
+              <label><input type="radio" name="export-type" value="JPG" /> JPG</label>
+              <label><input type="radio" name="export-type" value="WEBP" /> WEBP</label>
+            </fieldset>
+
+            <button id="save-button" type="submit">Save QR code</button>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="card preview-card" aria-labelledby="preview-heading">
+          <h2 id="preview-heading">Preview</h2>
+          <div id="preview" class="preview" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
