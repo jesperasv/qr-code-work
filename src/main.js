@@ -10,6 +10,7 @@ const controls = {
   color: document.querySelector("#foreground-color"),
   backgroundColor: document.querySelector("#background-color"),
   inverseLogoColor: document.querySelector("#inverse-logo-color"),
+  removeLogo: document.querySelector("#remove-logo"),
   padding: document.querySelector("#padding"),
   exportSize: document.querySelector("#export-size"),
   exportType: form.elements.namedItem("export-type"),
@@ -28,6 +29,7 @@ function readSettings() {
     backgroundColor: controls.backgroundColor.value,
     padding: controls.padding.checked,
     inverseLogoColor: controls.inverseLogoColor.checked,
+    removeLogo: controls.removeLogo.checked,
     errorCorrectionLevel: preset.errorCorrectionLevel,
     logoSource: preset.logoSource,
   };
@@ -39,6 +41,7 @@ function setStatus(message) {
 
 function renderPreview() {
   const settings = readSettings();
+  controls.inverseLogoColor.disabled = settings.removeLogo;
   if (!settings.message) {
     preview.replaceChildren();
     saveButton.disabled = true;
@@ -80,6 +83,7 @@ for (const input of [
   controls.message,
   controls.color,
   controls.backgroundColor,
+  controls.removeLogo,
   controls.inverseLogoColor,
   controls.padding,
 ]) {

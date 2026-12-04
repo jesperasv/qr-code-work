@@ -32,6 +32,8 @@ export function createQrSvg(document, settings) {
   svg.setAttribute("viewBox", `0 0 ${PREVIEW_SIZE} ${PREVIEW_SIZE}`);
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", "Generated QR code");
+  if (settings.removeLogo) return svg;
+
   const logoColor = settings.inverseLogoColor ? settings.backgroundColor : settings.color;
   const logoBackgroundColor = settings.inverseLogoColor ? settings.color : settings.backgroundColor;
   const logoSize = PREVIEW_SIZE * LOGO_SCALE;

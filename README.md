@@ -14,6 +14,8 @@ Enter the text you want to encode in **Data for QR**. The app preserves spaces a
 
 You can adjust either color and toggle the four-module padding. Inverting colors swaps the colors of the GitHub mark and its backing circle. For a brand logo, it changes the circle and preserves the artwork.
 
+Select **Remove center logo** to show the QR pattern across the entire code in the preview and downloads. This choice carries over when you switch presets. Clear the checkbox to restore the current preset’s logo.
+
 Choose a square size from 100 to 10,000 pixels and select **Save QR code**. The default is a 1,200-pixel PNG. SVG exports embed the brand logo so the file can be used on its own.
 
 **Scanning the Nowaste preset.** The default green has limited contrast on white. A 900-pixel sample decoded with ZXing's global histogram method. The same sample failed with jsQR and ZXing's adaptive method. Check a sample with the intended scanner before printing, or choose a darker foreground.
